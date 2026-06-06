@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virology Exam Prep Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Ionicons for beautiful simple icons without external frameworks -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <style>
+        :root {
+    --primary: #0ca6a4;
+    --primary-light: #e0f7fa;
+    --primary-dark: #00838f;
+    --bg: #f4f6f9;
+    --card-bg: #ffffff;
+    --text-main: #2d3748;
+    --text-muted: #718096;
+    --border: #e2e8f0;
+    --success: #38a169;
+    --success-light: #c6f6d5;
+    --danger: #e53e3e;
+    --danger-light: #fed7d7;
+    --warning: #d69e2e;
+    --warning-light: #fefcbf;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    --radius: 12px;
+    --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme='dark'] {
+    --primary: #38b2ac;
+    --primary-light: #234e52;
+    --primary-dark: #81e6d9;
+    --bg: #1a202c;
+    --card-bg: #2d3748;
+    --text-main: #f7fafc;
+    --text-muted: #a0aec0;
+    --border: #4a5568;
+    --success: #48bb78;
+    --success-light: #22543d;
+    --danger: #f56565;
+    --danger-light: #742a2a;
+    --warning: #ecc94b;
+    --warning-light: #744210;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--text-main);
+    line-height: 1.6;
+    transition: var(--transition);
+    overflow-x: hidden;
+}
+
+/* Glassmorphism Header */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(var(--card-bg-rgb), 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.controls {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    border-radius: var(--radius);
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--card-bg);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+}
+
+button:hover {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+}
+
+button.primary {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+button.primary:hover {
+    background: var(--primary-dark);
+}
+
+/* Layout */
+.app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Dashboard */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.card .icon {
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.card h3 {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+}
+
+.card .value {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.actions-row {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.actions-row button {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+}
+
+/* Quiz UI */
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.progress-container {
+    width: 100%;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+.question-box {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+}
+
+.question-text {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+}
+
+.options-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.option {
+    padding: 1rem 1.25rem;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.option:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.option.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.option.correct {
+    border-color: var(--success);
+    background: var(--success-light);
+    color: var(--success);
+}
+
+.option.incorrect {
+    border-color: var(--danger);
+    background: var(--danger-light);
+    color: var(--danger);
+}
+
+.option-letter {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--card-bg);
+    border-radius: 50%;
+    font-weight: 700;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+}
+
+.option.selected .option-letter {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.quiz-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+}
+
+/* Nav Box */
+.question-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+
+.nav-dot {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    transition: var(--transition);
+}
+
+.nav-dot.active {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: white;
+    transform: scale(1.1);
+}
+.nav-dot.answered {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary-dark);
+}
+.nav-dot.marked {
+    background: var(--warning-light);
+    border-color: var(--warning);
+    color: var(--warning);
+}
+.nav-dot.correct {
+    background: var(--success);
+    color: white;
+    border-color: var(--success);
+}
+.nav-dot.incorrect {
+    background: var(--danger);
+    color: white;
+    border-color: var(--danger);
+}
+
+/* Utils */
+.badge {
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+}
+
+/* Gamification Toast */
+.toast-container {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    z-index: 100;
+}
+.toast {
+    background: var(--card-bg);
+    border-left: 4px solid var(--primary);
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.5s forwards;
+}
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+@keyframes fadeOut {
+    to { opacity: 0; pointer-events: none; }
+}
+
+/* Study mode styling */
+.study-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.filter-bar {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    align-items: center;
+}
+.search-input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card-bg);
+    color: var(--text-main);
+}
+.search-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+/* Results */
+.results-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.results-header h2 {
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+    </style>
+</head>
+<body>
+    <div class="app-container" id="app"></div>
+    <script>
+        window.VIROLOGY_QUESTIONS = [{"id":1,"q":"Which one of the following scientists write about variolation in the 10th century?","options":["Abu Bakr al-Razi","Ibn Sina","Louis Pasteur","Edward Jenne"],"a":1},{"id":2,"q":"Which one of the following scientists writes a description of a disease like smallpox 9th century?","options":["Abu Bakr al-Razi","Ibn Sina","Louis Pasteur","Edward Jenne"],"a":0},{"id":3,"q":"The mummy of Pharoah Ramses V has scars indicating …………… virus infection","options":["Small pox","Cow pox","poliomyelitis","Rabies"],"a":0},{"id":4,"q":"At the wall of Pharoah Amenhotep III's tomb a royal couple with a dropped-foot indication …… Virus infection","options":["Small pox","Cow pox","poliomyelitis","Rabies"],"a":2},{"id":5,"q":"The mummy of Pharoah ……………….. has scars indicating small pox virus infection","options":["Ramses V","Ramses IV","Amenhotep II","Amenhotep III"],"a":0},{"id":6,"q":"At the wall of Pharoah ……………….. tomb a royal couple with a dropped-foot indication poliomyelitis virus infection","options":["Ramses V","Ramses IV","Amenhotep II","Amenhotep III"],"a":3},{"id":7,"q":"Who introduced the variolation to Europe?","options":["Sarah Nelmes","Mary Montagu","Louis Pasteur","Edward Jenne"],"a":1},{"id":8,"q":"Which one of the following scientists developed the vaccination against cow pox virus?","options":["Abu Bakr al-Razi","Ibn Sina","Louis Pasteur","Edward Jenne"],"a":3},{"id":9,"q":"Which one of the following scientists developed the vaccination against Rabies virus?","options":["Abu Bakr al-Razi","Ibn Sina","Louis Pasteur","Edward Jenne"],"a":2},{"id":10,"q":"Which one of the following scientists established the concept of viruses as infectious agents smaller than bacteria (filterable)?","options":["Fracastorius","Ruska","Beijerinek","Ivanovsky"],"a":3},{"id":11,"q":"Which one of the following scientists gave the virus its name?","options":["Fracastorius","Ruska","Beijerinek","Ivanovsky"],"a":2},{"id":12,"q":"Which one of the following scientists described FMD similar disease of cattle in Italy?","options":["Fracastorius","Ruska","Beijerinek","Ivanovsky"],"a":0},{"id":13,"q":"Which one of the following scientists developed the electron microscope?","options":["Fracastorius","Ruska","Beijerinek","Ivanovsky"],"a":1},{"id":14,"q":"Which one of the following is true about the injection of cowpox virus in human?","options":["crystallization","pasteurization","vaccination","variolation"],"a":2},{"id":15,"q":"Which one of the following is true about the inhalation of dried smallpox virus dried crust powder?","options":["crystallization","pasteurization","vaccination","variolation"],"a":3},{"id":16,"q":"Which one of the following is the first studied human virus?","options":["Rabies virus","Yellow fever virus","Small pox virus","Poliomyelitis virus"],"a":1},{"id":17,"q":"Which one of the following is the first studied animal virus?","options":["Rabies virus","FMDV","Cowpox virus","Avian leukosis virus"],"a":1},{"id":18,"q":"Which one of the following is the first studied plant virus?","options":["TMV","TNV","PSV","PNV"],"a":0},{"id":19,"q":"Which one of the following scientists discovered the bacteriophage?","options":["Loeffler and Frosch","Rous and Reed","Ruska and Knoll","Twort and d'Herelle"],"a":3},{"id":20,"q":"Which one of the following methods can NOT be used for measuring the virus size?","options":["Ultrafiltration","Ultracentrifugation","Inverted Microscope","Electron Microscope"],"a":2},{"id":21,"q":"Which one of the following viruses is a pleomorphic virus?","options":["Orthomyxovirus","Poxvirus","picornavirus","parvovirus"],"a":0},{"id":22,"q":"Which one of the following viruses is a diploid virus (contain 2 copies of the same genes)?","options":["Hepadnavirus","Rhabdovirus","Retrovirus","Circovirus"],"a":2},{"id":23,"q":"Which one of the following nucleic acid characters is unique for RNA viruses only?","options":["Segmentation","Circularity","Transfection","Double stranded"],"a":0},{"id":24,"q":"Which one of the following nucleic acid characters is unique for DNA viruses only?","options":["Segmentation","Circularity","Transfection","Double stranded"],"a":1},{"id":25,"q":"Which one of the following viruses is a neurotropic virus?","options":["Enterovirus","Pox virus","Rabies","Newcastle disease virus"],"a":2},{"id":26,"q":"Which one of the following viruses is a viscerotropic virus?","options":["Enterovirus","Pox virus","Rabies","Newcastle disease virus"],"a":0},{"id":27,"q":"Which one of the following viruses is a pantropic virus?","options":["Enterovirus","Pox virus","Rabies","Newcastle disease virus"],"a":3},{"id":28,"q":"Which one of the following viruses is a pneumotropic virus?","options":["Enterovirus","Pox virus","Rabies","pneumovirus"],"a":3},{"id":29,"q":"Which one of the following viruses is a Dermatotropic virus?","options":["Enterovirus","Pox virus","Rabies","pneumovirus"],"a":1},{"id":30,"q":"When a given virus infects the vascular endothelial cells and replicate in it then released to the blood circulation again and again, it can cause……………… viremia.","options":["Primary","Secondary","Continuous","Prolonged"],"a":2},{"id":31,"q":"When a given virus resists phagocytosis by Macrophages and remain in the blood for long period, it can cause……………… viremia.","options":["Primary","Secondary","Continuous","Prolonged"],"a":3},{"id":32,"q":"When a given virus released in the blood circulation for the first time, it can cause……………… viremia.","options":["Primary","Secondary","Continuous","Prolonged"],"a":0},{"id":33,"q":"When a given virus replicated in the internal organs then released to the blood circulation, it can cause……………… viremia.","options":["Primary","Secondary","Continuous","Prolonged"],"a":1},{"id":34,"q":"Which one of the following viruses need the proteolytic cleavage of its outer capsid proteins in the stomach for initiation of subsequent intestinal infection?","options":["Reovirus","Rabies virus","FMDV","poxvirus"],"a":0},{"id":35,"q":"Analytic ultracentrifugation is required for detecting viral………………","options":["Nucleic acid","Size","Shape","envelope"],"a":1},{"id":36,"q":"Which one of the following is true about a given virus which stained Red with Acridine Orange stain and digested by DNase enzyme?","options":["dsDNA","dsRNA","ssDNA","ssRNA"],"a":2},{"id":37,"q":"Which one of the following is true about a given virus which stained red with Acridine red stain and digested by DNase enzyme?","options":["dsDNA","dsRNA","ssDNA","ssRNA"],"a":2},{"id":38,"q":"Which one of the following is true about a given virus which stained Red with Acridine Orange stain and digested by RNase enzyme?","options":["dsDNA","dsRNA","ssDNA","ssRNA"],"a":3},{"id":39,"q":"Which one of the following is true about a given virus which stained red with Acridine red stain and digested by RNase enzyme?","options":["dsDNA","dsRNA","ssDNA","ssRNA"],"a":3},{"id":40,"q":"Which one of the following is not a factor determining virus tropism?","options":["Environmental factors","Specific metabolic enzymes","Specific cell receptor","Viral envelope"],"a":3},{"id":41,"q":"Which one is considered harmful to viruses?","options":["Oncolytic","Oncogenic","Antibiotic","Pesticide"],"a":1},{"id":42,"q":"What is the cause of viral polymorphism? - Lack of viral………………","options":["nucleic acid","capsid protein","envelope","matrix protein"],"a":3},{"id":43,"q":"Which one of the following viruses is a \"sperm-liked shaped\"?","options":["Pox virus","Bacteriophage","Rhabdovirus","Picornavirus"],"a":1},{"id":44,"q":"Which one of the following viruses is spherical shaped?","options":["Pox virus","Bacteriophage","Rhabdovirus","Picornavirus"],"a":3},{"id":45,"q":"Which one of the following viruses is bullet shaped?","options":["Pox virus","Bacteriophage","Rhabdovirus","Picornavirus"],"a":2},{"id":46,"q":"Which one of the following viruses is brick shaped?","options":["Pox virus","Bacteriophage","Rhabdovirus","Picornavirus"],"a":0},{"id":47,"q":"Icosahedron virus has ……………. faces?","options":["5","12","20","30"],"a":2},{"id":48,"q":"Icosahedron virus has ……………. edges?","options":["5","12","20","30"],"a":3},{"id":49,"q":"Icosahedron virus has ……………. angles?","options":["5","12","20","30"],"a":1},{"id":50,"q":"Who crystallized the tobacco mosaic virus and found it to be mostly protein?","options":["Stanley","Ruska","Beijerinek","Ivanovsky"],"a":0},{"id":51,"q":"Which substance of the following can be used for virus inactivation?","options":["Saponin","antibiotic","adjuvant","Formalin"],"a":3},{"id":52,"q":"The viral enzyme of influenza virus that degenerates the mucin protective layer in respiratory tract to enhance virus infectivity is………………..","options":["trypsin","Mucinase","Neuroaminidase","polymerase"],"a":2},{"id":53,"q":"The large fraction of viral lipids is formed of ……………….","options":["Glycolipids","Cholesterol","Neutral fat","Phospholipids"],"a":3},{"id":54,"q":"Which of the following virus families has an ambisense genome?","options":["Circoviridae","Orthomyxoviridae","Picornaviridae","Togaviridae"],"a":0},{"id":55,"q":"Which one of the following viral components can prevent the viral peplomers from moving laterally?","options":["Capsid","Matrix protein","Envelope","Core"],"a":1},{"id":56,"q":"Diploid +ssRNA virus must contain …………………. enzyme.","options":["RNA polymerase","Transcriptase","Polymerase","Reverse transcriptase"],"a":3},{"id":57,"q":"How many proteins can be synthesized by poxvirus?","options":["10","20","100","200"],"a":3},{"id":58,"q":"If the triangulation number of togaviridae is '4' so the total number of capsomers forming its capsid is…………..","options":["32","42","52","62"],"a":1},{"id":59,"q":"How many viral proteins can be synthesized by most animal viruses?","options":["2-10","5-10","2-100","5-100"],"a":1},{"id":60,"q":"Where are the viral lipoproteins expressed?","options":["Envelope","Capsids","Nucleic acid","Nucleocapsid"],"a":0},{"id":61,"q":"Which one of the following viruses has a superhelix DNA genome (circular dsDNA)?","options":["Papillomavirus","Anellovirus","Circovirus","Hepadnavirus"],"a":0},{"id":62,"q":"Which one of the following viruses has a circular, ambisense ssDNA genome?","options":["Papillomavirus","Anellovirus","Circovirus","Hepadnavirus"],"a":2},{"id":63,"q":"Which one of the following viruses has a circular, negative ssDNA genome?","options":["Papillomavirus","Anellovirus","Circovirus","Hepadnavirus"],"a":1},{"id":64,"q":"Which one of the following viruses has a circular partially dsDNA genome?","options":["Papillomavirus","Anellovirus","Circovirus","Hepadnavirus"],"a":3},{"id":65,"q":"Which one of the following viruses has a linear ssDNA genome?","options":["Papillomavirus","Parvovirus","Circovirus","Hepadnavirus"],"a":1},{"id":66,"q":"Which of the following viral proteins is a non-glycosylated envelope protein?","options":["Spike","Haemagglutinin","Neuraminidase","Matrix"],"a":3},{"id":67,"q":"Which of the following proteins is a glycosylated envelope protein?","options":["VPg","Haemagglutinin","Matrix","tegument"],"a":1},{"id":68,"q":"Which virus of the following has tegument protein?","options":["Hepadnavirus","Poxvirus","Papillomavirus","Herpesvirus"],"a":3},{"id":69,"q":"Which of the following capsid symmetries is present in bacteriophage?","options":["Helical","Icosahedron","Binal","Complex"],"a":2},{"id":70,"q":"Which capsomere is present in the corners of the icosahedron viral capsid?","options":["Protomers","Capsomers","Pentamers","Hexamers"],"a":2},{"id":71,"q":"Which capsomere is mostly present in the faces and edges of the icosahedron viral capsid?","options":["Protomers","Capsomers","Pentamers","Hexamers"],"a":3},{"id":72,"q":"How many pentamers are present in icosahedron viral capsid?","options":["5","12","20","30"],"a":1},{"id":73,"q":"Which one of the following virus families has 3 genomic segments?","options":["Birnaviridae","Phenuviridae","Orthomyxoviridae","reoviridae"],"a":1},{"id":74,"q":"Which one of the following virus families has 7-8 genomic segments?","options":["Birnaviridae","Phenuviridae","Orthomyxoviridae","reoviridae"],"a":2},{"id":75,"q":"Which one of the following virus families has 10-12 genomic segments?","options":["Birnaviridae","Phenuviridae","Orthomyxoviridae","reoviridae"],"a":3},{"id":76,"q":"Which one of the following virus families has 2 genomic segments?","options":["Birnaviridae","Phenuviridae","Orthomyxoviridae","reoviridae"],"a":0},{"id":77,"q":"Which of the following carbohydrates are not expressed in Influenza virus?","options":["Pentose sugar","Haemagglutinin","Neuramindase","Murameric acid"],"a":3},{"id":78,"q":"All DNA viruses are double strands except:","options":["Parvovirus","Poxvirus","Hepadnavirus","Herpesvirus"],"a":0},{"id":79,"q":"What is the unique structural component that is present in Herpesviridae?","options":["Tegument","lateral bodies","VPg","surface tubules"],"a":0},{"id":80,"q":"What is the unique structural component that is present in Poxviridae?","options":["Tegument","lateral bodies","VPg","spool like protein"],"a":1},{"id":81,"q":"Which of the following viruses carry RdRp enzyme in the virion?","options":["picornaviridae","Togaviridae","Coronaviridae","Orthomyxoviridae"],"a":3},{"id":82,"q":"Which virus component of the following is responsible for virus infectivity?","options":["Tegument","Capsid","nucleic acid","Envelope"],"a":2},{"id":83,"q":"Glycoside bond in viral nucleic acid is formed between……….","options":["Pentose sugar and phosphate group","A and T nitrogenous bases","Nitrogenous base and pentose sugar","Nitrogenous base and phosphate group"],"a":2},{"id":84,"q":"Phosphodiester bond in viral nucleic acid is formed between……….","options":["Pentose sugar and phosphate group","A and T nitrogenous bases","Nitrogenous base and pentose sugar","Nitrogenous base and phosphate group"],"a":0},{"id":85,"q":"Hydrogen bond in viral nucleic acid is formed between……….","options":["Pentose sugar and phosphate group","A and T nitrogenous bases","Nitrogenous base and pentose sugar","Nitrogenous base and phosphate group"],"a":1},{"id":86,"q":"Which of the following are from viral carbohydrates?","options":["Pentose sugar and glycoproteins","Pentose sugar and muramic acid","Muramic acid and glycoproteins","Glycoproteins and glucose"],"a":0},{"id":87,"q":"Which of the following spikes is homo-trimeric glycoprotein?","options":["Haemagglutinin","Neuraminidase","Fusion","Spike"],"a":0},{"id":88,"q":"Which of the following spikes is homo-tetrameric glycoprotein?","options":["Haemagglutinin","Neuraminidase","Fusion","Spike"],"a":1},{"id":89,"q":"Which of the following viral glycoproteins is responsible for the cleavage of the Sialic acid on infected cell membrane to enable the new progeny orthomyxoviruses to release from infected cells?","options":["Haemagglutinin","Neuraminidase","Fusion","Spike"],"a":1},{"id":90,"q":"Which of the following viral glycoproteins act as a target for neutralizing antibodies in orthomyxoviruses?","options":["Haemagglutinin","Neuraminidase","Fusion","Spike"],"a":0},{"id":91,"q":"Which viral component of the following can be used in classification of viruses into lipid solvent sensitive and lipid solvent resistant?","options":["Tegument","Capsid","nucleic acid","Envelope"],"a":3},{"id":92,"q":"Which of the following viral glycoproteins is responsible for adsorption of the orthomyxoviruses to susceptible cells to initiate viral infection?","options":["Haemagglutinin","Neuraminidase","Fusion","Spike"],"a":0},{"id":93,"q":"How many capsomeres are present in adenovirus, if its triangulation number is 25?","options":["125","152","225","252"],"a":3},{"id":94,"q":"How many capsomeres are present in Herpesvirus, if its triangulation number is 16?","options":["126","162","226","262"],"a":1},{"id":95,"q":"What is the type of plant-based vaccine?","options":["Killed","Attenuated","Subunit","Edible"],"a":3},{"id":96,"q":"Which one of the following vaccines can be developed by the insertion of immunogenic viral gene in the genome of another virus?","options":["DNA vaccine","Plasmid vector vaccine","Bacterial vector vaccine","Viral vector vaccine"],"a":3},{"id":97,"q":"Which one of the following vaccines can be developed by the insertion of immunogenic viral gene in the genome of bacterial cell?","options":["DNA vaccine","Plasmid vector vaccine","Bacterial vector vaccine","Viral vector vaccine"],"a":2},{"id":98,"q":"Which one of the following viruses can be controlled with gene reassortment genetically modified vaccines?","options":["Newcastle disease virus","Adenovirus","Avian influenza virus","Coronavirus"],"a":2},{"id":99,"q":"Cold adapted vaccine stimulates which antibody of the following?","options":["IgG","IgA","IgM","IgE"],"a":1},{"id":100,"q":"Which substance of the following can be used to localize the inactivated virus at the site of its inoculation?","options":["Formalin","β propiolactone","Phenol","adjuvant"],"a":3},{"id":101,"q":"Cold adapted vaccine is a type of ……………….","options":["Killed","Attenuated","Subunit","Edible"],"a":1},{"id":102,"q":"Killed vaccine stimulates the production of ………………. immunity","options":["Humeral","Cell-Mediated","passive","innate"],"a":0},{"id":103,"q":"Interferons produced in dog cells following infection by rabies virus can inhibit multiplication of…………….","options":["All viruses in dog","Rabies virus in any species","Any virus in mammals","Only rabies in dog"],"a":0},{"id":104,"q":"The type of interference between FMDV type A and type O in infected cell is………… interference","options":["Autologous","Heterologous","Homologous heterotypic","Homologous homotypic"],"a":2},{"id":105,"q":"The type of interference between FMDV type A1 and type A22 in infected cell is…………………. interference","options":["Autologous","Heterologous","Homologous heterotypic","Homologous homotypic"],"a":3},{"id":106,"q":"The type of interference between NDV strains in infected cell is…………………. interference","options":["Autologous","Heterologous","Homologous heterotypic","Homologous homotypic"],"a":0},{"id":107,"q":"The type of interference between Yellow fever & Rift valley fever in infected cell is…………. interference","options":["Autologous","Heterologous","Homologous heterotypic","Homologous homotypic"],"a":1},{"id":108,"q":"All the following cellular genes are regulating production and action of interferon except:","options":["I","R","AVP","NP"],"a":3},{"id":109,"q":"Which cellular gene of the following is responsible for interferon production in virus infected cell?","options":["I","R","AVP","NP"],"a":0},{"id":110,"q":"Which cellular gene of the following is responsible for interferon antiviral proteins production in virus protected cell?","options":["I","R","AVP","NP"],"a":2},{"id":111,"q":"Which cellular gene of the following is responsible for inhibition of interferon production in virus non infected cell?","options":["I","R","AVP","NP"],"a":1},{"id":112,"q":"Interferon can degrade viral mRNA by………………………","options":["protein kinase","MX protein","ATPase","RNase L"],"a":3},{"id":113,"q":"All the following types of interferon function as antiviral proteins except ………………… which function as a cytokine.","options":["α","β","γ","ω"],"a":2},{"id":114,"q":"leukocyte interferon is ………….. interferon","options":["α","β","γ","ω"],"a":0},{"id":115,"q":"Fibroblast interferon is ………….. interferon","options":["α","β","γ","ω"],"a":1},{"id":116,"q":"Immune interferons is ………….. interferon","options":["α","β","γ","ω"],"a":2},{"id":117,"q":"Which one of the following is the best non-viral interferon inducer?","options":["Poly rIC","Poly rI","Poly rC","Poly rCL"],"a":0},{"id":118,"q":"Which interferon protein of the following inhibits viral assembly?","options":["protein kinase","MX protein","2,5 oligo A","RNase L"],"a":1},{"id":119,"q":"Which interferon protein of the following inhibits viral protein production?","options":["protein kinase","MX protein","2,5 oligo A","RNase L"],"a":0},{"id":120,"q":"Which interferon protein of the following produces impaired RNA and activates the enzyme responsible for viral mRNA degradation?","options":["protein kinase","MX protein","2,5 oligo A","RNase L"],"a":2},{"id":121,"q":"Which interferon protein of the following is responsible for viral mRNA degradation?","options":["protein kinase","MX protein","2,5 oligo A","RNase L"],"a":3},{"id":122,"q":"Which virus of the following is the best interferon inducer?","options":["ssDNA","dsDNA","ssRNA","dsRNA"],"a":3}];
+        // Application Logic
+const state = {
+    mode: 'dashboard', // dashboard, quiz, study, results
+    questions: [],     // randomized
+    currentIndex: 0,
+    answers: {},       // qId -> selected option obj
+    marked: {},        // qId -> boolean
+    stats: {
+        score: 0,
+        streak: 0,
+        bestStreak: 0,
+        completed: false
+    },
+    timerMode: false,
+    timerSeconds: 0,
+    interval: null,
+    searchQuery: '',
+    studyFilter: 'all'
+};
+
+// Utils
+function shuffleArray(array) {
+    let arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+function initData() {
+    // Standardize all original questions
+    const raw = window.VIROLOGY_QUESTIONS;
+    
+    // Check localStorage
+    const saved = localStorage.getItem('virology_state');
+    if (saved) {
+        try {
+            const parsed = JSON.parse(saved);
+            Object.assign(state, parsed);
+            // Re-bind questions just in case format changed, 
+            // but we keep answers mapped by original id
+        } catch(e) {}
+    } else {
+        resetQuestions();
+    }
+}
+
+function resetQuestions() {
+    const raw = window.VIROLOGY_QUESTIONS;
+    let shuffledQ = shuffleArray(raw);
+    
+    // Shuffle options for each question
+    state.questions = shuffledQ.map(q => {
+        let opts = q.options.map((text, idx) => ({ text, isCorrect: idx === q.a, originalIdx: idx }));
+        opts = shuffleArray(opts);
+        return {
+            id: q.id,
+            q: q.q,
+            options: opts
+        };
+    });
+    
+    state.answers = {};
+    state.marked = {};
+    state.stats = { score: 0, streak: 0, bestStreak: 0, completed: false };
+    state.currentIndex = 0;
+    saveState();
+}
+
+function saveState() {
+    localStorage.setItem('virology_state', JSON.stringify(state));
+}
+
+function switchMode(newMode) {
+    state.mode = newMode;
+    saveState();
+    render();
+}
+
+function toggleTheme() {
+    const body = document.body;
+    if (body.hasAttribute('data-theme')) {
+        body.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'light');
+    } else {
+        body.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+    }
+}
+
+function showToast(title, icon) {
+    const container = document.getElementById('toast-container');
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.innerHTML = `<ion-icon name="${icon}" style="color:var(--primary); font-size:1.5rem;"></ion-icon> <strong>${title}</strong>`;
+    container.appendChild(toast);
+    setTimeout(() => { toast.remove(); }, 3000);
+}
+
+// Rendering
+function render() {
+    const app = document.getElementById('app');
+    
+    let html = `
+        <div id="toast-container" class="toast-container"></div>
+        <header class="header">
+            <h1><ion-icon name="medkit-outline"></ion-icon> Virology Master</h1>
+            <div class="controls">
+                <button onclick="toggleTheme()" aria-label="Toggle Theme"><ion-icon name="moon-outline"></ion-icon></button>
+                <button onclick="switchMode('dashboard')"><ion-icon name="home-outline"></ion-icon> Dashboard</button>
+            </div>
+        </header>
+        <main id="main-content"></main>
+        <footer style="text-align: center; padding: 1rem; color: var(--text-muted); font-size: 0.9rem;">
+            &copy; ${new Date().getFullYear()} 𝕶𝖆𝖗𝖊𝖊𝖒. All rights reserved.
+        </footer>
+    `;
+    app.innerHTML = html;
+
+    const main = document.getElementById('main-content');
+    
+    if (state.mode === 'dashboard') main.innerHTML = renderDashboard();
+    else if (state.mode === 'quiz') main.innerHTML = renderQuiz();
+    else if (state.mode === 'study') main.innerHTML = renderStudy();
+    else if (state.mode === 'results') main.innerHTML = renderResults();
+    
+    if (state.mode === 'quiz') attachQuizListeners();
+    if (state.mode === 'study') attachStudyListeners();
+}
+
+function renderDashboard() {
+    const total = state.questions.length;
+    const answered = Object.keys(state.answers).length;
+    let correct = 0;
+    Object.values(state.answers).forEach(ans => { if(ans.isCorrect) correct++; });
+    const acc = answered === 0 ? 0 : Math.round((correct / answered) * 100);
+    const pct = Math.round((answered / total) * 100);
+
+    return `
+        <div class="results-header">
+            <h2>Welcome Back, Scholar.</h2>
+            <p style="color: var(--text-muted)">Your interactive virology exam preparation dashboard.</p>
+        </div>
+        <div class="dashboard-grid">
+            <div class="card">
+                <ion-icon name="library-outline" class="icon"></ion-icon>
+                <h3>Progress</h3>
+                <div class="value">${answered} / ${total}</div>
+                <div style="font-size:0.85rem; color:var(--text-muted); margin-top:0.5rem">${pct}% Completed</div>
+            </div>
+            <div class="card">
+                <ion-icon name="checkmark-circle-outline" class="icon" style="color:var(--success)"></ion-icon>
+                <h3>Accuracy</h3>
+                <div class="value" style="color:var(--success)">${acc}%</div>
+                <div style="font-size:0.85rem; color:var(--text-muted); margin-top:0.5rem">${correct} Correct Answers</div>
+            </div>
+            <div class="card">
+                <ion-icon name="flame-outline" class="icon" style="color:var(--warning)"></ion-icon>
+                <h3>Current Streak</h3>
+                <div class="value" style="color:var(--warning)">${state.stats.streak}</div>
+                <div style="font-size:0.85rem; color:var(--text-muted); margin-top:0.5rem">Best: ${state.stats.bestStreak}</div>
+            </div>
+        </div>
+        <div class="actions-row">
+            <button class="primary" onclick="switchMode('quiz')"><ion-icon name="play-outline"></ion-icon> Resume Quiz Mode</button>
+            <button onclick="switchMode('study')"><ion-icon name="book-outline"></ion-icon> Study Mode</button>
+            <button onclick="if(confirm('Are you sure you want to reset all progress?')) { resetQuestions(); switchMode('dashboard'); }"><ion-icon name="refresh-outline"></ion-icon> Reset Progress</button>
+        </div>
+    `;
+}
+
+function renderQuiz() {
+    const qData = state.questions[state.currentIndex];
+    const answeredTotal = Object.keys(state.answers).length;
+    const progressPct = (answeredTotal / state.questions.length) * 100;
+    
+    // Check if user already answered this specific question
+    const storedAns = state.answers[qData.id];
+
+    let optionsHtml = qData.options.map((opt, i) => {
+        const letter = String.fromCharCode(65 + i);
+        let classes = 'option';
+        
+        // Show correctness immediately if answered
+        if (storedAns) {
+            if (storedAns.originalIdx === opt.originalIdx) {
+                classes += opt.isCorrect ? ' correct selected' : ' incorrect selected';
+            } else if (opt.isCorrect) {
+                // strict feedback: always show correct 
+                classes += ' correct';
+            }
+        }
+        
+        return `<div class="${classes}" data-idx="${i}" ${storedAns ? 'style="pointer-events:none;"' : ''}>
+            <div class="option-letter">${letter}</div>
+            <div class="option-text">${opt.text}</div>
+        </div>`;
+    }).join('');
+
+    let navDots = state.questions.map((q, i) => {
+        let cls = 'nav-dot';
+        if (i === state.currentIndex) cls += ' active';
+        else if (state.answers[q.id]) {
+            cls += state.answers[q.id].isCorrect ? ' correct' : ' incorrect';
+        }
+        else if (state.marked[q.id]) cls += ' marked';
+        return `<div class="${cls}" onclick="goToQuestion(${i})">${i+1}</div>`;
+    }).join('');
+
+    return `
+        <div class="progress-container">
+            <div class="progress-bar" style="width: ${progressPct}%"></div>
+        </div>
+        <div class="quiz-header">
+            <span class="badge">Question ${state.currentIndex + 1} of ${state.questions.length}</span>
+            <div>
+                <button onclick="toggleMark()" style="background:transparent; border:none; color: ${state.marked[qData.id] ? 'var(--warning)' : 'var(--text-muted)'}">
+                    <ion-icon name="${state.marked[qData.id] ? 'bookmark' : 'bookmark-outline'}"></ion-icon> Review
+                </button>
+            </div>
+        </div>
+        <div class="question-box">
+            <div class="question-text">${qData.q}</div>
+            <div class="options-grid" id="options-container">
+                ${optionsHtml}
+            </div>
+        </div>
+        <div class="quiz-footer">
+            <button onclick="prevQuestion()" ${state.currentIndex === 0 ? 'disabled' : ''}><ion-icon name="arrow-back-outline"></ion-icon> Previous</button>
+            <button onclick="switchMode('results')" style="border-color:var(--danger); color:var(--danger)">End Quiz</button>
+            <button class="primary" onclick="nextQuestion()">${state.currentIndex === state.questions.length - 1 ? 'Finish' : 'Next'} <ion-icon name="arrow-forward-outline"></ion-icon></button>
+        </div>
+        <div class="question-nav">
+            ${navDots}
+        </div>
+    `;
+}
+
+function handleOptionClick(idx) {
+    const qData = state.questions[state.currentIndex];
+    if (state.answers[qData.id]) return; // already answered
+    
+    const selectedOpt = qData.options[idx];
+    state.answers[qData.id] = selectedOpt;
+    
+    if (selectedOpt.isCorrect) {
+        state.stats.streak++;
+        if (state.stats.streak > state.stats.bestStreak) state.stats.bestStreak = state.stats.streak;
+        
+        if (state.stats.streak === 3) showToast('On Fire! 3 in a row!', 'flame');
+        if (state.stats.streak === 10) showToast('Unstoppable! 10 in a row!', 'trophy');
+    } else {
+        state.stats.streak = 0;
+    }
+    
+    saveState();
+    render();
+}
+
+function nextQuestion() {
+    if (state.currentIndex < state.questions.length - 1) {
+        state.currentIndex++;
+        render();
+    } else {
+        switchMode('results');
+    }
+}
+
+function prevQuestion() {
+    if (state.currentIndex > 0) {
+        state.currentIndex--;
+        render();
+    }
+}
+
+function goToQuestion(idx) {
+    state.currentIndex = idx;
+    render();
+}
+
+function toggleMark() {
+    const id = state.questions[state.currentIndex].id;
+    state.marked[id] = !state.marked[id];
+    saveState();
+    render();
+}
+
+function attachQuizListeners() {
+    const opts = document.querySelectorAll('#options-container .option');
+    opts.forEach(opt => {
+        if (!opt.hasAttribute('style')) {
+            opt.addEventListener('click', (e) => {
+                const idx = parseInt(e.currentTarget.getAttribute('data-idx'));
+                handleOptionClick(idx);
+            });
+        }
+    });
+
+    document.addEventListener('keydown', handleKeyboard);
+}
+
+function handleKeyboard(e) {
+    if (state.mode !== 'quiz') return;
+    const key = e.key.toUpperCase();
+    if (['A','B','C','D'].includes(key)) {
+        const idx = key.charCodeAt(0) - 65;
+        const opts = document.querySelectorAll('#options-container .option');
+        if (opts[idx] && !opts[idx].hasAttribute('style')) {
+            handleOptionClick(idx);
+        }
+    } else if (e.key === 'ArrowRight') {
+        nextQuestion();
+    } else if (e.key === 'ArrowLeft') {
+        prevQuestion();
+    }
+}
+
+// Ensure cleanup of event listeners
+const oldRender = render;
+render = function() {
+    document.removeEventListener('keydown', handleKeyboard);
+    oldRender();
+};
+
+function renderStudy() {
+    let filtered = state.questions;
+    
+    if (state.studyFilter === 'answered') {
+        filtered = state.questions.filter(q => state.answers[q.id]);
+    } else if (state.studyFilter === 'unanswered') {
+        filtered = state.questions.filter(q => !state.answers[q.id]);
+    } else if (state.studyFilter === 'marked') {
+        filtered = state.questions.filter(q => state.marked[q.id]);
+    }
+    
+    if (state.searchQuery) {
+        const query = state.searchQuery.toLowerCase();
+        filtered = filtered.filter(q => q.q.toLowerCase().includes(query) || q.options.some(o => o.text.toLowerCase().includes(query)));
+    }
+
+    let listHtml = filtered.map(q => {
+        // Highlighting logic for Q text
+        let qText = q.q;
+        if(state.searchQuery) {
+            const regex = new RegExp(`(${state.searchQuery})`, 'gi');
+            qText = qText.replace(regex, '<mark style="background:var(--warning); color:#000">$1</mark>');
+        }
+
+        let opts = q.options.map(opt => {
+            let cls = 'option';
+            if (opt.isCorrect) cls += ' correct';
+            
+            // show user answer if it exists
+            const saved = state.answers[q.id];
+            if (saved && saved.originalIdx === opt.originalIdx && !opt.isCorrect) {
+                cls += ' incorrect';
+            }
+            return `<div class="${cls}" style="padding: 0.5rem 1rem; border-width: 1px;">${opt.text} ${opt.isCorrect ? '<ion-icon name="checkmark-circle"></ion-icon>':''}</div>`;
+        }).join('');
+
+        return `<div class="question-box" style="margin-bottom: 1rem; padding: 1.5rem;">
+            <div style="display:flex; justify-content:space-between; margin-bottom: 1rem;">
+                <span class="badge">Q${q.id}</span>
+                ${state.marked[q.id] ? '<ion-icon name="bookmark" style="color:var(--warning)"></ion-icon>' : ''}
+            </div>
+            <div class="question-text" style="font-size: 1.1rem">${qText}</div>
+            <div class="options-grid" style="gap: 0.5rem">
+                ${opts}
+            </div>
+        </div>`;
+    }).join('');
+
+    if (filtered.length === 0) listHtml = `<div style="text-align:center; padding: 3rem; color: var(--text-muted);">No questions match your filter.</div>`;
+
+    return `
+        <div class="results-header" style="margin-bottom: 1rem;">
+            <h2>Study Mode</h2>
+            <p>Review the entire bank, explore correct answers immediately.</p>
+        </div>
+        <div class="filter-bar">
+            <input type="text" id="searchInput" class="search-input" placeholder="Search keywords..." value="${state.searchQuery}">
+            <select id="filterSelect" class="search-input" style="flex: 0 0 200px">
+                <option value="all" ${state.studyFilter === 'all'?'selected':''}>All Questions</option>
+                <option value="answered" ${state.studyFilter === 'answered'?'selected':''}>Answered</option>
+                <option value="unanswered" ${state.studyFilter === 'unanswered'?'selected':''}>Unanswered</option>
+                <option value="marked" ${state.studyFilter === 'marked'?'selected':''}>Marked for Review</option>
+            </select>
+        </div>
+        <div class="study-list">
+            ${listHtml}
+        </div>
+    `;
+}
+
+function attachStudyListeners() {
+    const search = document.getElementById('searchInput');
+    const filter = document.getElementById('filterSelect');
+    
+    // Simple debounce
+    let timeout = null;
+    search.addEventListener('input', (e) => {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => {
+            state.searchQuery = e.target.value;
+            render();
+        }, 300);
+    });
+
+    filter.addEventListener('change', (e) => {
+        state.studyFilter = e.target.value;
+        render();
+    });
+}
+
+function renderResults() {
+    const total = state.questions.length;
+    const answered = Object.keys(state.answers).length;
+    let correct = 0;
+    Object.values(state.answers).forEach(ans => { if(ans.isCorrect) correct++; });
+    
+    const acc = answered === 0 ? 0 : Math.round((correct / answered) * 100);
+    let grade = 'F';
+    if (acc >= 90) grade = 'A+';
+    else if (acc >= 80) grade = 'A';
+    else if (acc >= 70) grade = 'B';
+    else if (acc >= 60) grade = 'C';
+    else if (acc >= 50) grade = 'D';
+
+    return `
+        <div class="results-header">
+            <h2>Exam Complete</h2>
+            <p style="color: var(--text-muted)">Here is your comprehensive performance summary.</p>
+        </div>
+        <div style="background: var(--card-bg); padding: 3rem; text-align: center; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow-lg); max-width: 600px; margin: 0 auto; margin-bottom: 2rem;">
+            <div style="font-size: 5rem; font-weight: 800; color: ${acc>=70 ? 'var(--success)' : 'var(--danger)'}; line-height: 1">${grade}</div>
+            <div style="font-size: 1.5rem; font-weight: 600; margin-top: 1rem">${acc}% Accuracy</div>
+            <p style="color: var(--text-muted); margin-top: 0.5rem">${correct} out of ${answered} questions answered correctly.</p>
+            ${answered < total ? `<p style="color: var(--warning); margin-top: 0.5rem; font-size:0.9rem">Note: ${total - answered} questions were left blank.</p>` : ''}
+        </div>
+
+        <div class="actions-row">
+            <button class="primary" onclick="switchMode('study')"><ion-icon name="search-outline"></ion-icon> Detailed Review</button>
+            <button onclick="if(confirm('Start a new exam? All progress will be reset and randomized.')) { resetQuestions(); switchMode('quiz'); }"><ion-icon name="refresh-outline"></ion-icon> Retake Test</button>
+        </div>
+    `;
+}
+
+// Boot
+window.onload = () => {
+    if (localStorage.getItem('theme') === 'dark') document.body.setAttribute('data-theme', 'dark');
+    initData();
+    render();
+};
+
+    </script>
+</body>
+</html>

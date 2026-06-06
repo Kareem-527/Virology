@@ -1,0 +1,396 @@
+Q1. Which one of the following scientists write about variolation in the 10th century?
+A. Abu Bakr al-Razi B. Ibn Sina ✓
+C. Louis Pasteur D. Edward Jenne
+Q2. Which one of the following scientists writes a description of a disease like smallpox 9th century?
+A. Abu Bakr al-Razi ✓ B. Ibn Sina
+C. Louis Pasteur D. Edward Jenne
+Q3. The mummy of Pharoah Ramses V has scars indicating …………… virus infection
+A. Small pox ✓ B. Cow pox
+C. poliomyelitis D. Rabies
+Q4. At the wall of Pharoah Amenhotep III's tomb a royal couple with a dropped-foot indication …… Virus
+infection
+A. Small pox B. Cow pox
+C. poliomyelitis ✓ D. Rabies
+Q5. The mummy of Pharoah ……………….. has scars indicating small pox virus infection
+A. Ramses V ✓ B. Ramses IV
+C. Amenhotep II D. Amenhotep III
+Q6. At the wall of Pharoah ……………….. tomb a royal couple with a dropped-foot indication poliomyelitis
+virus infection
+A. Ramses V B. Ramses IV
+C. Amenhotep II D. Amenhotep III ✓
+Q7. Who introduced the variolation to Europe?
+A. Sarah Nelmes B. Mary Montagu ✓
+C. Louis Pasteur D. Edward Jenne
+Q8. Which one of the following scientists developed the vaccination against cow pox virus?
+A. Abu Bakr al-Razi B. Ibn Sina
+C. Louis Pasteur D. Edward Jenne ✓
+Q9. Which one of the following scientists developed the vaccination against Rabies virus?
+A. Abu Bakr al-Razi B. Ibn Sina
+C. Louis Pasteur ✓ D. Edward Jenne
+Q10. Which one of the following scientists established the concept of viruses as infectious agents
+smaller than bacteria (filterable)?
+A. Fracastorius B. Ruska
+C. Beijerinek D. Ivanovsky ✓
+Q11. Which one of the following scientists gave the virus its name?
+A. Fracastorius B. Ruska
+C. Beijerinek ✓ D. Ivanovsky
+Q12. Which one of the following scientists described FMD similar disease of cattle in Italy?
+A. Fracastorius ✓ B. Ruska
+C. Beijerinek D. Ivanovsky
+Q13. Which one of the following scientists developed the electron microscope?
+A. Fracastorius B. Ruska ✓
+C. Beijerinek D. Ivanovsky
+Q14. Which one of the following is true about the injection of cowpox virus in human?
+A. crystallization B. pasteurization
+C. vaccination ✓ D. variolation
+Q15. Which one of the following is true about the inhalation of dried smallpox virus dried crust powder?
+A. crystallization B. pasteurization
+C. vaccination D. variolation ✓
+Q16. Which one of the following is the first studied human virus?
+A. Rabies virus B. Yellow fever virus ✓
+C. Small pox virus D. Poliomyelitis virus
+Q17. Which one of the following is the first studied animal virus?
+A. Rabies virus B. FMDV ✓
+C. Cowpox virus D. Avian leukosis virus
+Q18. Which one of the following is the first studied plant virus?
+A. TMV ✓ B. TNV
+C. PSV D. PNV
+Q19. Which one of the following scientists discovered the bacteriophage?
+A. Loeffler and Frosch B. Rous and Reed
+C. Ruska and Knoll D. Twort and d'Herelle ✓
+Q20. Which one of the following methods can NOT be used for measuring the virus size?
+A. Ultrafiltration B. Ultracentrifugation
+C. Inverted Microscope ✓ D. Electron Microscope
+Q21. Which one of the following viruses is a pleomorphic virus?
+A. Orthomyxovirus ✓ B. Poxvirus
+C. picornavirus D. parvovirus
+Q22. Which one of the following viruses is a diploid virus (contain 2 copies of the same genes)?
+A. Hepadnavirus B. Rhabdovirus
+C. Retrovirus ✓ D. Circovirus
+Q23. Which one of the following nucleic acid characters is unique for RNA viruses only?
+A. Segmentation ✓ B. Circularity
+C. Transfection D. Double stranded
+Q24. Which one of the following nucleic acid characters is unique for DNA viruses only?
+A. Segmentation B. Circularity ✓
+C. Transfection D. Double stranded
+Q25. Which one of the following viruses is a neurotropic virus?
+A. Enterovirus B. Pox virus
+C. Rabies ✓ D. Newcastle disease virus
+Q26. Which one of the following viruses is a viscerotropic virus?
+A. Enterovirus ✓ B. Pox virus
+C. Rabies D. Newcastle disease virus
+Q27. Which one of the following viruses is a pantropic virus?
+A. Enterovirus B. Pox virus
+C. Rabies D. Newcastle disease virus ✓
+Q28. Which one of the following viruses is a pneumotropic virus?
+A. Enterovirus B. Pox virus
+C. Rabies D. pneumovirus ✓
+Q29. Which one of the following viruses is a Dermatotropic virus?
+A. Enterovirus B. Pox virus ✓
+C. Rabies D. pneumovirus
+Q30. When a given virus infects the vascular endothelial cells and replicate in it then released to the
+blood circulation again and again, it can cause……………… viremia.
+A. Primary B. Secondary
+C. Continuous ✓ D. Prolonged
+Q31. When a given virus resists phagocytosis by Macrophages and remain in the blood for long period, it
+can cause……………… viremia.
+A. Primary B. Secondary
+C. Continuous D. Prolonged ✓
+Q32. When a given virus released in the blood circulation for the first time, it can cause………………
+viremia.
+A. Primary ✓ B. Secondary
+C. Continuous D. Prolonged
+Q33. When a given virus replicated in the internal organs then released to the blood circulation, it can
+cause……………… viremia.
+A. Primary B. Secondary ✓
+C. Continuous D. Prolonged
+Q34. Which one of the following viruses need the proteolytic cleavage of its outer capsid proteins in the
+stomach for initiation of subsequent intestinal infection?
+A. Reovirus ✓ B. Rabies virus
+C. FMDV D. poxvirus
+Q35. Analytic ultracentrifugation is required for detecting viral………………
+A. Nucleic acid B. Size ✓
+C. Shape D. envelope
+Q36. Which one of the following is true about a given virus which stained Red with Acridine Orange stain
+and digested by DNase enzyme?
+A. dsDNA ✓ B. dsRNA
+C. ssDNA D. ssRNA
+Q37. Which one of the following is true about a given virus which stained orange with Acridine Orange
+stain and digested by DNase enzyme?
+A. dsDNA B. dsRNA
+C. ssDNA ✓ D. ssRNA
+Q38. Which one of the following is true about a given virus which stained Red with Acridine Orange stain
+and digested by RNase enzyme?
+A. dsDNA B. dsRNA ✓
+C. ssDNA D. ssRNA
+Q39. Which one of the following is true about a given virus which stained orange with Acridine Orange
+stain and digested by RNase enzyme?
+A. dsDNA B. dsRNA
+C. ssDNA D. ssRNA ✓
+Q40. Which one of the following is not a factor determining virus tropism?
+A. Environmental factors B. Specific metabolic enzymes
+C. Specific cell receptor D. Viral envelope ✓
+Q41. Which one is considered harmful to viruses?
+A. Oncolytic B. Oncogenic ✓
+C. Antibiotic D. Pesticide
+Q42. What is the cause of viral polymorphism? - Lack of viral………………
+A. nucleic acid B. capsid protein
+C. envelope D. matrix protein ✓
+Q43. Which one of the following viruses is a "sperm-liked shaped"?
+A. Pox virus B. Bacteriophage ✓
+C. Rhabdovirus D. Picornavirus
+Q44. Which one of the following viruses is spherical shaped?
+A. Pox virus B. Bacteriophage
+C. Rhabdovirus D. Picornavirus ✓
+Q45. Which one of the following viruses is bullet shaped?
+A. Pox virus B. Bacteriophage
+C. Rhabdovirus ✓ D. Picornavirus
+Q46. Which one of the following viruses is brick shaped?
+A. Pox virus ✓ B. Bacteriophage
+C. Rhabdovirus D. Picornavirus
+Q47. Icosahedron virus has ……………. faces?
+A. 5 B. 12
+C. 20 ✓ D. 30
+Q48. Icosahedron virus has ……………. edges?
+A. 5 B. 12
+C. 20 D. 30 ✓
+Q49. Icosahedron virus has ……………. angles?
+A. 5 B. 12 ✓
+C. 20 D. 30
+Q50. Who crystallized the tobacco mosaic virus and found it to be mostly protein?
+A. Stanley ✓ B. Ruska
+C. Beijerinek D. Ivanovsky
+Q51. Which substance of the following can be used for virus inactivation?
+A. Saponin B. antibiotic
+C. adjuvant D. Formalin ✓
+Q52. The viral enzyme of influenza virus that degenerates the mucin protective layer in respiratory tract
+to enhance virus infectivity is………………..
+A. trypsin B. Mucinase
+C. Neuroaminidase ✓ D. polymerase
+Q53. The large fraction of viral lipids is formed of ……………….
+A. Glycolipids B. Cholesterol
+C. Neutral fat D. Phospholipids ✓
+Q54. Which of the following virus families has an ambisense genome?
+A. Circoviridae ✓ B. Orthomyxoviridae
+C. Picornaviridae D. Togaviridae
+Q55. Which one of the following viral components can prevent the viral peplomers from moving
+laterally?
+A. Capsid B. Matrix protein ✓
+C. Envelope D. Core
+Q56. Diploid +ssRNA virus must contain …………………. enzyme.
+A. RNA polymerase B. Transcriptase
+C. Polymerase D. Reverse transcriptase ✓
+Q57. How many proteins can be synthesized by poxvirus?
+A. 10 B. 20
+C. 100 D. 200 ✓
+Q58. If the triangulation number of togaviridae is '4' so the total number of capsomers forming its capsid
+is…………..
+A. 32 B. 42 ✓
+C. 52 D. 62
+Q59. How many viral proteins can be synthesized by most animal viruses?
+A. 2-10 B. 5-10 ✓
+C. 2-100 D. 5-100
+Q60. Where are the viral lipoproteins expressed?
+A. Envelope ✓ B. Capsids
+C. Nucleic acid D. Nucleocapsid
+Q61. Which one of the following viruses has a superhelix DNA genome (circular dsDNA)?
+A. Papillomavirus ✓ B. Anellovirus
+C. Circovirus D. Hepadnavirus
+Q62. Which one of the following viruses has a circular, ambisense ssDNA genome?
+A. Papillomavirus B. Anellovirus
+C. Circovirus ✓ D. Hepadnavirus
+Q63. Which one of the following viruses has a circular, negative ssDNA genome?
+A. Papillomavirus B. Anellovirus ✓
+C. Circovirus D. Hepadnavirus
+Q64. Which one of the following viruses has a circular partially dsDNA genome?
+A. Papillomavirus B. Anellovirus
+C. Circovirus D. Hepadnavirus ✓
+Q65. Which one of the following viruses has a linear ssDNA genome?
+A. Papillomavirus B. Parvovirus ✓
+C. Circovirus D. Hepadnavirus
+Q66. Which of the following viral proteins is a non-glycosylated envelope protein?
+A. Spike B. Haemagglutinin
+C. Neuraminidase D. Matrix ✓
+Q67. Which of the following proteins is a glycosylated envelope protein?
+A. VPg B. Haemagglutinin ✓
+C. Matrix D. tegument
+Q68. Which virus of the following has tegument protein?
+A. Hepadnavirus B. Poxvirus
+C. Papillomavirus D. Herpesvirus ✓
+Q69. Which of the following capsid symmetries is present in bacteriophage?
+A. Helical B. Icosahedron
+C. Binal ✓ D. Complex
+Q70. Which capsomere is present in the corners of the icosahedron viral capsid?
+A. Protomers B. Capsomers
+C. Pentamers ✓ D. Hexamers
+Q71. Which capsomere is mostly present in the faces and edges of the icosahedron viral capsid?
+A. Protomers B. Capsomers
+C. Pentamers D. Hexamers ✓
+Q72. How many pentamers are present in icosahedron viral capsid?
+A. 5 B. 12 ✓
+C. 20 D. 30
+Q73. Which one of the following virus families has 3 genomic segments?
+A. Birnaviridae B. Phenuviridae ✓
+C. Orthomyxoviridae D. reoviridae
+Q74. Which one of the following virus families has 7-8 genomic segments?
+A. Birnaviridae B. Phenuviridae
+C. Orthomyxoviridae ✓ D. reoviridae
+Q75. Which one of the following virus families has 10-12 genomic segments?
+A. Birnaviridae B. Phenuviridae
+C. Orthomyxoviridae D. reoviridae ✓
+Q76. Which one of the following virus families has 2 genomic segments?
+A. Birnaviridae ✓ B. Phenuviridae
+C. Orthomyxoviridae D. reoviridae
+Q77. Which of the following carbohydrates are not expressed in Influenza virus?
+A. Pentose sugar B. Haemagglutinin
+C. Neuramindase D. Murameric acid ✓
+Q78. All DNA viruses are double strands except:
+A. Parvovirus ✓ B. Poxvirus
+C. Hepadnavirus D. Herpesvirus
+Q79. What is the unique structural component that is present in Herpesviridae?
+A. Tegument ✓ B. lateral bodies
+C. VPg D. surface tubules
+Q80. What is the unique structural component that is present in Poxviridae?
+A. Tegument B. lateral bodies ✓
+C. VPg D. spool like protein
+Q81. Which of the following viruses carry RdRp enzyme in the virion?
+A. picornaviridae B. Togaviridae
+C. Coronaviridae D. Orthomyxoviridae ✓
+Q82. Which virus component of the following is responsible for virus infectivity?
+A. Tegument B. Capsid
+C. nucleic acid ✓ D. Envelope
+Q83. Glycoside bond in viral nucleic acid is formed between……….
+A. Pentose sugar and phosphate group B. A and T nitrogenous bases
+C. Nitrogenous base and pentose sugar ✓ D. Nitrogenous base and phosphate group
+Q84. Phosphodiester bond in viral nucleic acid is formed between……….
+A. Pentose sugar and phosphate group ✓ B. A and T nitrogenous bases
+C. Nitrogenous base and pentose sugar D. Nitrogenous base and phosphate group
+Q85. Hydrogen bond in viral nucleic acid is formed between……….
+A. Pentose sugar and phosphate group B. A and T nitrogenous bases ✓
+C. Nitrogenous base and pentose sugar D. Nitrogenous base and phosphate group
+Q86. Which of the following are from viral carbohydrates?
+A. Pentose sugar and glycoproteins ✓ B. Pentose sugar and muramic acid
+C. Muramic acid and glycoproteins D. Glycoproteins and glucose
+Q87. Which of the following spikes is homo-trimeric glycoprotein?
+A. Haemagglutinin ✓ B. Neuraminidase
+C. Fusion D. Spike
+Q88. Which of the following spikes is homo-tetrameric glycoprotein?
+A. Haemagglutinin B. Neuraminidase ✓
+C. Fusion D. Spike
+Q89. Which of the following viral glycoproteins is responsible for the cleavage of the Sialic acid on
+infected cell membrane to enable the new progeny orthomyxoviruses to release from infected cells?
+A. Haemagglutinin B. Neuraminidase ✓
+C. Fusion D. Spike
+Q90. Which of the following viral glycoproteins act as a target for neutralizing antibodies in
+orthomyxoviruses?
+A. Haemagglutinin ✓ B. Neuraminidase
+C. Fusion D. Spike
+Q91. Which viral component of the following can be used in classification of viruses into lipid solvent
+sensitive and lipid solvent resistant?
+A. Tegument B. Capsid
+C. nucleic acid D. Envelope ✓
+Q92. Which of the following viral glycoproteins is responsible for adsorption of the orthomyxoviruses to
+susceptible cells to initiate viral infection?
+A. Haemagglutinin ✓ B. Neuraminidase
+C. Fusion D. Spike
+Q93. How many capsomeres are present in adenovirus, if its triangulation number is 25?
+A. 125 B. 152
+C. 225 D. 252 ✓
+Q94. How many capsomeres are present in Herpesvirus, if its triangulation number is 16?
+A. 126 B. 162 ✓
+C. 226 D. 262
+Q95. What is the type of plant-based vaccine?
+A. Killed B. Attenuated
+C. Subunit D. Edible ✓
+Q96. Which one of the following vaccines can be developed by the insertion of immunogenic viral gene
+in the genome of another virus?
+A. DNA vaccine B. Plasmid vector vaccine
+C. Bacterial vector vaccine D. Viral vector vaccine ✓
+Q97. Which one of the following vaccines can be developed by the insertion of immunogenic viral gene
+in the genome of bacterial cell?
+A. DNA vaccine B. Plasmid vector vaccine
+C. Bacterial vector vaccine ✓ D. Viral vector vaccine
+Q98. Which one of the following viruses can be controlled with gene reassortment genetically modified
+vaccines?
+A. Newcastle disease virus B. Adenovirus
+C. Avian influenza virus ✓ D. Coronavirus
+Q99. Cold adapted vaccine stimulates which antibody of the following?
+A. IgG B. IgA ✓
+C. IgM D. IgE
+Q100. Which substance of the following can be used to localize the inactivated virus at the site of its
+inoculation?
+A. Formalin B. β propiolactone
+C. Phenol D. adjuvant ✓
+Q101. Cold adapted vaccine is a type of ……………….
+A. Killed B. Attenuated ✓
+C. Subunit D. Edible
+Q102. Killed vaccine stimulates the production of ………………. immunity
+A. Humeral ✓ B. Cell-Mediated
+C. passive D. innate
+Q103. Interferons produced in dog cells following infection by rabies virus can inhibit multiplication
+of…………….
+A. All viruses in dog ✓ B. Rabies virus in any species
+C. Any virus in mammals D. Only rabies in dog
+Q104. The type of interference between FMDV type A and type O in infected cell is………… interference
+A. Autologous B. Heterologous
+C. Homologous heterotypic ✓ D. Homologous homotypic
+Q105. The type of interference between FMDV type A1 and type A22 in infected cell is………………….
+interference
+A. Autologous B. Heterologous
+C. Homologous heterotypic D. Homologous homotypic ✓
+Q106. The type of interference between NDV strains in infected cell is…………………. interference
+A. Autologous ✓ B. Heterologous
+C. Homologous heterotypic D. Homologous homotypic
+Q107. The type of interference between Yellow fever & Rift valley fever in infected cell is………….
+interference
+A. Autologous B. Heterologous ✓
+C. Homologous heterotypic D. Homologous homotypic
+Q108. All the following cellular genes are regulating production and action of interferon except:
+A. I B. R
+C. AVP D. NP ✓
+Q109. Which cellular gene of the following is responsible for interferon production in virus infected cell?
+A. I ✓ B. R
+C. AVP D. NP
+Q110. Which cellular gene of the following is responsible for interferon antiviral proteins production in
+virus protected cell?
+A. I B. R
+C. AVP ✓ D. NP
+Q111. Which cellular gene of the following is responsible for inhibition of interferon production in virus
+non infected cell?
+A. I B. R ✓
+C. AVP D. NP
+Q112. Interferon can degrade viral mRNA by………………………
+A. protein kinase B. MX protein
+C. ATPase D. RNase L ✓
+Q113. All the following types of interferon function as antiviral proteins except ………………… which
+function as a cytokine.
+A. α B. β
+C. γ ✓ D. ω
+Q114. leukocyte interferon is ………….. interferon
+A. α ✓ B. β
+C. γ D. ω
+Q115. Fibroblast interferon is ………….. interferon
+A. α B. β ✓
+C. γ D. ω
+Q116. Immune interferons is ………….. interferon
+A. α B. β
+C. γ ✓ D. ω
+Q117. Which one of the following is the best non-viral interferon inducer?
+A. Poly rIC ✓ B. Poly rI
+C. Poly rC D. Poly rCL
+Q118. Which interferon protein of the following inhibits viral assembly?
+A. protein kinase B. MX protein ✓
+C. 2,5 oligo A D. RNase L
+Q119. Which interferon protein of the following inhibits viral protein production?
+A. protein kinase ✓ B. MX protein
+C. 2,5 oligo A D. RNase L
+Q120. Which interferon protein of the following produces impaired RNA and activates the enzyme
+responsible for viral mRNA degradation?
+A. protein kinase B. MX protein
+C. 2,5 oligo A ✓ D. RNase L
+Q121. Which interferon protein of the following is responsible for viral mRNA degradation?
+A. protein kinase B. MX protein
+C. 2,5 oligo A D. RNase L ✓
+Q122. Which virus of the following is the best interferon inducer?
+A. ssDNA B. dsDNA
+C. ssRNA D. dsRNA ✓
